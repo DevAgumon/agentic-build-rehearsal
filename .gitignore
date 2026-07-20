@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+private/
+.codex/
+*.log
+rehearsal-preview.png

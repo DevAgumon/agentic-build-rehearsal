@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A generic schedule-change preview built as a deployment rehearsal." />
+    <title>Schedule Change Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">DEPLOYMENT REHEARSAL · VANILLA JS</p>
+        <h1>Life changed. Preview the plan before it changes.</h1>
+        <p class="lede">
+          Choose a disruption, inspect the proposed schedule and its constraints,
+          then accept or undo the change.
+        </p>
+      </header>
+
+      <section class="scenario-panel" aria-labelledby="scenario-heading">
+        <div>
+          <p class="section-label">1 · Observe</p>
+          <h2 id="scenario-heading">What changed?</h2>
+        </div>
+        <div class="scenario-list" id="scenario-list" role="group" aria-label="Schedule disruptions"></div>
+      </section>
+
+      <section class="comparison" aria-label="Schedule comparison">
+        <article class="plan-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-label">2 · Compare</p>
+              <h2>Before</h2>
+            </div>
+            <span class="status status-neutral">Current</span>
+          </div>
+          <div class="plan-list" id="before-plan"></div>
+        </article>
+
+        <article class="plan-card plan-card-accent">
+          <div class="card-heading">
+            <div>
+              <p class="section-label">3 · Review</p>
+              <h2>Proposed</h2>
+            </div>
+            <span class="status" id="proposal-status">Preview</span>
+          </div>
+          <div class="plan-list" id="after-plan"></div>
+        </article>
+      </section>
+
+      <section class="decision-panel" aria-live="polite">
+        <div class="reason-block">
+          <p class="section-label">Why this proposal</p>
+          <h2 id="proposal-title">Select a scenario</h2>
+          <p id="proposal-reason">The preview will explain what moved, what stayed, and why.</p>
+        </div>
+        <div class="constraint-block">
+          <p class="section-label">Constraints checked</p>
+          <div class="chips" id="constraint-list"></div>
+        </div>
+        <div class="actions">
+          <button class="button button-secondary" id="undo-button" type="button" disabled>Undo</button>
+          <button class="button button-primary" id="accept-button" type="button" disabled>Accept proposal</button>
+        </div>
+      </section>
+
+      <footer>
+        Practice project only. No external API, account data, or automated write occurs.
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
